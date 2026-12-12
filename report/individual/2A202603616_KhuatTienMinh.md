@@ -94,7 +94,7 @@ Chạy `python src/part1_adk_tracing.py` với `GEMINI_MODEL=gemini-3.5-flash-li
 - **Release `paused` và `promoted`:**
   - **PAUSED (`--judge-timeout 0.3`):** `release_id = rel-0985558b07`, `decision = INCONCLUSIVE`, `action = paused` (`judge_coverage = 0.75 < 0.9` ở cả baseline và candidate), `production_version_after = 1`. Evidence: `submission/reports/rel-0985558b07-{baseline,candidate,gate}.json`.
   - **PROMOTED:** `release_id = rel-e9d2745b0a`, `decision = PASS`, `action = promoted`, `production_version_after = 2`. Evidence: `submission/reports/rel-e9d2745b0a-{baseline,candidate,gate}.json`.
-- **Link PR có check `eval-gate` xanh:** *(tạo PR thêm `v2.yaml` lên GitHub rồi dán link PR + lưu ảnh `submission/evidence/cp4-pr-pass.png`)*
+- **Link PR có check `eval-gate` xanh:** https://github.com/Minhktm02/K5-Track2-DAY26-KhuatTienMinh-2A202603616-LLMOps-AgentOps-Release-Observability/pull/1 · Ảnh: `submission/evidence/cp4-pr-pass.png`
 - **So sánh trace v1 và v2 trên cùng một ticket:**
   - Ticket `T005` (gold: `giao_tre`, `P2`, `escalate=false`):
     - **v1** (`trace_id = e8be62dd0d6496ead41d20f6999749f1`): trả về `priority = "P3"` (sai).
@@ -135,7 +135,7 @@ Chạy `python src/part1_adk_tracing.py` với `GEMINI_MODEL=gemini-3.5-flash-li
 - **Phòng ngừa:**
   - Bật branch protection yêu cầu check `eval-gate` xanh trên GitHub Actions trước khi merge.
   - Với những thay đổi `model` làm `cost_ratio > 5.0`, cấm dùng `emergency-promotion-v1` tự động mà yêu cầu phê duyệt ngân sách (FinOps/Engineering Manager) và áp dụng **canary rollout** (5% traffic) kèm cảnh báo budget tự động.
-- **Link PR có check `eval-gate` đỏ:** *(tạo PR thêm `v3-hotfix.yaml` lên GitHub, KHÔNG merge, rồi dán link PR + lưu ảnh `submission/evidence/cp5-pr-fail.png`)*
+- **Link PR có check `eval-gate` đỏ:** https://github.com/Minhktm02/K5-Track2-DAY26-KhuatTienMinh-2A202603616-LLMOps-AgentOps-Release-Observability/pull/2 · Ảnh: `submission/evidence/cp5-pr-fail.png` (không merge)
 
 ## 7. Bonus
 
@@ -176,8 +176,8 @@ Chạy `python src/part1_adk_tracing.py` với `GEMINI_MODEL=gemini-3.5-flash-li
   - **C1 (CP1):** 10/10 (đủ TODO 2–7, chạy thành công 4 trace trên Langfuse Cloud, giải thích rõ `run_async`).
   - **C2 (CP2):** 15/15 (`compute_digest` đạt test, xác định đúng `priority` yếu nhất 55.0%, có 2 trace minh họa, giải thích bất biến).
   - **C3 (CP3):** 25/25 (`decide` đạt đủ luật biên, có log INCONCLUSIVE và FAIL, giải thích rõ INCONCLUSIVE ≠ PASS và `score_drop`).
-  - **C4 (CP4):** 20/20 (`decide_and_record` đạt test, `v2.yaml` tăng score 70.0% → 93.3%, có đủ audit `paused` và `promoted`, cần bổ sung ảnh PR xanh).
-  - **C5 (CP5):** 20/20 (audit đủ `blocked`, `override-promoted`, `rolled-back`, tìm đúng nguyên nhân gốc đổi `logix-mini` → `logix-pro` làm cost tăng 16.62x, cần bổ sung ảnh PR đỏ).
+  - **C4 (CP4):** 20/20 (`decide_and_record` đạt test, `v2.yaml` tăng score 70.0% → 93.3%, có đủ audit `paused` và `promoted`, có PR #1 check xanh `cp4-pr-pass.png`).
+  - **C5 (CP5):** 20/20 (audit đủ `blocked`, `override-promoted`, `rolled-back`, tìm đúng nguyên nhân gốc đổi `logix-mini` → `logix-pro` làm cost tăng 16.62x, có PR #2 check đỏ `cp5-pr-fail.png`).
   - **C6 (Báo cáo & nộp bài):** 10/10 (đủ file, báo cáo dẫn số liệu & trace thật, không sửa tay JSON).
   - **Bonus B1 + B2:** 10/10 (cài đủ `StickyRouter`, `psi`, viết 3 test có ý nghĩa trong `test_my_canary.py`, chạy và phân tích `PSI = 0.5452` và `eval-v2-peak.json`).
 - **Điều học được nhiều nhất:** Hiểu rõ sự khác biệt giữa "chỉ đo điểm accuracy tuyệt đối" với một **release gate toàn diện** (kiểm chứng đủ bằng chứng `INCONCLUSIVE`, kiểm tra cả latency/cost tương đối so với baseline, quản lý version bất biến + nhãn di động để rollback tức thì, và theo dõi input drift sau khi đã phát hành).
